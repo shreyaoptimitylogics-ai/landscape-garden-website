@@ -218,7 +218,7 @@ export default function Hero() {
                     style={{ opacity: introOpacity, y: introY, visibility: introVis }}
                     className="absolute inset-x-0 top-0 px-5 pt-8 text-center sm:px-8 lg:bottom-0 lg:right-1/2 lg:flex lg:flex-col lg:justify-center lg:pb-24 lg:pl-[6vw] lg:pt-0 lg:text-left"
                 >
-                    <p className="text-sm font-medium text-neem">Garden care and landscaping in {site.city}</p>
+
                     <p className="mt-4 font-display text-[clamp(2.25rem,5.5vw,5.25rem)] leading-[1.03] tracking-tight text-neem">
                         Every home deserves a <span className="italic">garden.</span>
                     </p>
