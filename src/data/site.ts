@@ -4,7 +4,7 @@ export const site = {
     phone: "+1 (512) 555-0143",
     whatsapp: "15125550143",
     email: "hello@haritgardens.in",
-    city: "Austin, TX",
+
 };
 
 export const images = {
@@ -48,13 +48,14 @@ export const projects = [
 ];
 
 // Sample reviews for the demo. Replace with real customer reviews before going live.
+// Sample reviews for the demo. Replace with real customer reviews before going live.
 export const reviews = [
-    { name: "Emily R.", type: "Garden care", text: "They turn up on time every week. Our lawn has never looked this neat.", image: "/images/Emily.webp", alt: "Portrait of Emily R." },
-    { name: "Michael T.", type: "Landscaping", text: "They turned our empty courtyard into a seating area in three weeks.", image: "/images/Michael.webp", alt: "Portrait of Michael T." },
-    { name: "Sarah W.", type: "Garden care", text: "The team is polite and careful. Our plants look healthier than ever.", image: "/images/Sarah.webp", alt: "Portrait of Sarah W." },
-    { name: "David K.", type: "Landscaping", text: "The new stone path is beautiful, and they cleaned up everything after.", image: "/images/David.webp", alt: "Portrait of David K." },
-    { name: "Jessica M.", type: "Garden care", text: "I love getting photos after each visit, even when I am away.", image: "/images/Jessica.webp", alt: "Portrait of Jessica M." },
-    { name: "Daniel B.", type: "Landscaping", text: "Our small balcony is now a green corner we use every evening.", image: "/images/Daniel.webp", alt: "Portrait of Daniel B." },
+    { name: "Emily R.", type: "Garden care", text: "They turn up on time every week and never rush the job. Our lawn has never looked this neat, and the photos after each visit are a nice touch.", image: "/images/Emily.webp", alt: "Portrait of Emily R." },
+    { name: "Michael T.", type: "Landscaping", text: "They turned our empty courtyard into a seating area in three weeks. The design was explained clearly, and the team left the place spotless.", image: "/images/Michael.webp", alt: "Portrait of Michael T." },
+    { name: "Sarah W.", type: "Garden care", text: "The team is polite and careful with every plant. They spotted a pest problem early, treated it, and our garden looks healthier than ever.", image: "/images/Sarah.webp", alt: "Portrait of Sarah W." },
+    { name: "David K.", type: "Landscaping", text: "The new stone path is beautiful and feels solid underfoot. They kept to the quote and cleaned up everything before they left.", image: "/images/David.webp", alt: "Portrait of David K." },
+    { name: "Jessica M.", type: "Garden care", text: "I travel often, so I love getting photos after each visit. The plants are watered, the hedges are trimmed, and I come home to a tidy garden.", image: "/images/Jessica.webp", alt: "Portrait of Jessica M." },
+    { name: "Daniel B.", type: "Landscaping", text: "Our balcony was small and bare. They suggested the right plants and pots, and now it is a green corner we use every evening.", image: "/images/Daniel.webp", alt: "Portrait of Daniel B." },
 ];
 
 export const areas = ["Hyde Park", "Zilker", "Tarrytown", "Mueller"];

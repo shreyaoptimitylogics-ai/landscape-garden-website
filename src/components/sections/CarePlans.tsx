@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { motion } from "motion/react";
 import Icon from "@/components/sections/Icon";
-import { carePlans, site } from "@/data/site";
+import { carePlans, landscapeServices, site } from "@/data/site";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -71,7 +71,7 @@ function BookingForm({ initial, onClose }: { initial: string; onClose: () => voi
                     </label>
                     <label className="block text-sm font-semibold text-neem">
                         Mobile number
-                        <input name="phone" type="tel" required pattern="[0-9+ ]{10,15}" title="10 digit mobile number" autoComplete="tel" className={field} />
+                        <input name="phone" type="tel" required pattern="[0-9+\(\)\- ]{10,20}" title="Enter a valid phone number" autoComplete="tel" className={field} />
                     </label>
                 </div>
                 <label className="block text-sm font-semibold text-neem">
@@ -98,6 +98,25 @@ const tabs = [
 export default function CarePlans() {
     const [tab, setTab] = useState<"care" | "landscaping">("care");
     const [choice, setChoice] = useState<string | null>(null);
+
+    // any link ending in #landscaping opens the Landscaping tab
+    useEffect(() => {
+        const show = () => {
+            setTab("landscaping");
+            window.setTimeout(() => document.getElementById("plans")?.scrollIntoView({ behavior: "smooth" }), 100);
+        };
+        const onHash = () => window.location.hash === "#landscaping" && show();
+        const onClick = (e: MouseEvent) => {
+            if ((e.target as Element).closest?.('a[href$="#landscaping"]')) show();
+        };
+        onHash();
+        window.addEventListener("hashchange", onHash);
+        document.addEventListener("click", onClick);
+        return () => {
+            window.removeEventListener("hashchange", onHash);
+            document.removeEventListener("click", onClick);
+        };
+    }, []);
 
     return (
         <section id="plans" className="relative overflow-hidden bg-white py-14 sm:py-28">
@@ -182,15 +201,21 @@ export default function CarePlans() {
                         })}
                     </ul>
                 ) : (
-                    <div className="mt-10 rounded-3xl bg-neem p-6 text-kota sm:mt-14 sm:p-12 lg:flex lg:items-center lg:justify-between lg:gap-10">
-                        <div>
-                            <p className="font-display text-2xl text-white sm:text-4xl">Build a new garden</p>
-                            <p className="mt-3 max-w-lg text-sm text-kota/80 sm:text-base">Free site visit, design plan and a fixed quote with no hidden costs.</p>
-                        </div>
-                        <button type="button" onClick={() => setChoice("landscaping")} className="btn-accent mt-6 cursor-pointer lg:mt-0 lg:shrink-0">
-                            Book a free site visit
-                        </button>
-                    </div>
+                    <ul className="mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-3">
+                        {landscapeServices.map((item, i) => (
+                            <li key={item.title} className="flex flex-col rounded-3xl bg-kota p-7">
+                                <span className="font-display text-base italic text-leaf">{String(i + 1).padStart(2, "0")}</span>
+                                <h3 className="mt-3 text-2xl text-neem">{item.title}</h3>
+                                <p className="mt-2 text-mitti/75">{item.text}</p>
+                            </li>
+                        ))}
+                        <li className="flex flex-col justify-between gap-6 rounded-3xl bg-neem p-7">
+                            <p className="font-display text-2xl text-white">Not sure what your space needs?</p>
+                            <button type="button" onClick={() => setChoice("landscaping")} className="btn-accent w-full cursor-pointer justify-center">
+                                Book a free site visit
+                            </button>
+                        </li>
+                    </ul>
                 )}
 
 

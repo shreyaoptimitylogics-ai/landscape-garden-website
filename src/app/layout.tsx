@@ -4,7 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { site } from "@/data/site";
-
+import SmoothScroll from "@/components/sections/SmoothScroll";
 const display = Young_Serif({ subsets: ["latin"], weight: "400", variable: "--font-young-serif", display: "swap" });
 const sans = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
 
@@ -20,7 +20,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <html lang="en" className={`${display.variable} ${sans.variable}`}>
         <body className="pb-20 md:pb-0">
         <Header />
-        {children}
+        <SmoothScroll>
+            {children}
+        </SmoothScroll>
+
         <Footer />
 
         </body>

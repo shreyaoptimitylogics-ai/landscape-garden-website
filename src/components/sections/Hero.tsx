@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useScroll, useTransform } from "motion/react";
 import Icon from "@/components/sections/Icon";
-import { images } from "@/data/site";
+import { areas, images, site } from "@/data/site";
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -23,17 +24,6 @@ const leafColors = [
     "#526B45", "#8A9A5B", "#B5A66A", "#D99A38", "#C87945", "#E5B65C",
     "#71865A", "#A7B58A", "#657C45", "#D49A56", "#879B69", "#B77A4B",
 ];
-
-// button dabane par quote form tak jao aur landscaping select karo
-function goToForm() {
-    const form = document.getElementById("quote");
-    if (!form) {
-        window.location.assign("/#quote");
-        return;
-    }
-    window.dispatchEvent(new CustomEvent("choose-service", { detail: { service: "landscaping" } }));
-    form.scrollIntoView({ behavior: "smooth", block: "start" });
-}
 
 function Seal({ className = "" }: { className?: string }) {
     return (
@@ -105,7 +95,7 @@ export default function Hero() {
     // Butterflies and leaves fade before the final image
     const decor = useTransform(p, [0.35, 0.55], [1, 0]);
 
-    const card = "group flex cursor-pointer items-center justify-between gap-4 rounded-2xl p-4 sm:p-5";
+    const card = "group flex cursor-pointer items-center justify-between gap-4 rounded-lg px-2 py-2.5 max-sm:justify-center max-sm:text-center sm:rounded-2xl sm:p-5";
 
     return (
         <section ref={ref} className="relative h-[280vh] bg-[#E9ECE4]">
@@ -119,6 +109,8 @@ export default function Hero() {
                 >
                     <Image src={images.hero} alt={images.heroAlt} fill priority quality={100} sizes="100vw" className="object-cover object-center" />
                     <motion.div style={{ opacity: shade }} className="pointer-events-none absolute inset-0">
+                        {/* image dimness: raise or lower 35 */}
+                        <div className="absolute inset-0 bg-black/35" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 via-45% to-transparent" />
                         <div className="absolute inset-0 bg-gradient-to-r from-black/45 to-transparent to-60%" />
                     </motion.div>
@@ -143,7 +135,7 @@ export default function Hero() {
 
                 {/* Final image: frame and seal */}
                 <motion.div aria-hidden="true" style={{ opacity: frameOpacity }} className="pointer-events-none absolute inset-0">
-                    <motion.div style={{ scale: frameScale }} className="absolute inset-3 rounded-[28px] border border-white/50 sm:inset-5" />
+                    <motion.div style={{ scale: frameScale }} className="absolute inset-5 hidden rounded-[28px] border border-white/50 sm:block" />
                     <motion.div style={{ rotate: spin }} className="absolute right-7 top-7 h-20 w-20 sm:right-12 sm:top-12 lg:h-32 lg:w-32">
                         <Seal className="h-full w-full" />
                     </motion.div>
@@ -186,7 +178,7 @@ export default function Hero() {
                 `}</style>
 
                 {/* Swaying plants: first image, desktop only */}
-                <motion.div aria-hidden="true" style={{ opacity: introOpacity }} className="pointer-events-none absolute bottom-0 left-0 hidden items-end gap-1 pl-4 lg:flex">
+                <motion.div aria-hidden="true" style={{ opacity: introOpacity }} className="pointer-events-none absolute bottom-0 left-0 hidden origin-bottom-left scale-[.6] items-end gap-1 pl-4 lg:flex">
                     {[110, 160, 85, 130, 70].map((h, i) => (
                         <svg key={h} viewBox="0 0 40 120" width={h / 3} height={h} className="live origin-bottom text-neem/70" style={{ animation: `sway ${4 + i * 0.6}s ease-in-out infinite` }}>
                             <path d="M20 120V15" stroke="currentColor" strokeWidth="2" />
@@ -224,9 +216,9 @@ export default function Hero() {
                 {/* Intro */}
                 <motion.div
                     style={{ opacity: introOpacity, y: introY, visibility: introVis }}
-                    className="absolute inset-x-0 top-0 px-5 pt-8 text-center sm:px-8 lg:bottom-0 lg:right-1/2 lg:flex lg:flex-col lg:justify-center lg:pl-[6vw] lg:pt-0 lg:text-left"
+                    className="absolute inset-x-0 top-0 px-5 pt-8 text-center sm:px-8 lg:bottom-0 lg:right-1/2 lg:flex lg:flex-col lg:justify-center lg:pb-24 lg:pl-[6vw] lg:pt-0 lg:text-left"
                 >
-                    <p className="text-sm font-medium text-neem">Garden care and landscaping</p>
+
                     <p className="mt-4 font-display text-[clamp(2.25rem,5.5vw,5.25rem)] leading-[1.03] tracking-tight text-neem">
                         Every home deserves a <span className="italic">garden.</span>
                     </p>
@@ -234,10 +226,33 @@ export default function Hero() {
                         Weekly care for the garden you have. Design and build for the one you want.
                     </p>
 
+                    <div className="mt-5 flex flex-wrap justify-center gap-2 text-sm sm:text-base lg:mt-7 lg:justify-start">
+                        <Link href="/quote" className="btn-accent max-sm:!rounded-lg max-sm:!px-4 max-sm:!py-2">Get a free quote</Link>
+                        <a href="#plans" className="btn-ghost max-sm:!rounded-lg max-sm:!px-4 max-sm:!py-2">View care plans</a>
+                    </div>
+
+                    {/* highlights: desktop only, so small screens stay clean */}
+                    <ul className="mt-7 hidden max-w-lg grid-cols-3 divide-x divide-neem/15 border-t border-neem/15 pt-5 lg:grid">
+                        {[
+                            ["Free", "site visit and fixed quote"],
+                            ["1 or 2", "care visits every week"],
+                            [String(areas.length), `areas covered in ${site.city}`],
+                        ].map(([big, small]) => (
+                            <li key={small} className="px-4 first:pl-0">
+                                <span className="block font-display text-3xl text-neem">{big}</span>
+                                <span className="mt-1 block text-sm text-mitti/70">{small}</span>
+                            </li>
+                        ))}
+                    </ul>
+
                 </motion.div>
 
                 {/* Outro */}
                 <motion.div style={{ visibility: outroVis }} className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-8 lg:p-14">
+                    <motion.p style={{ opacity: cardsOpacity }} className="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
+                        <span className="h-px w-8 bg-genda" />
+                        {site.name}, {site.city}
+                    </motion.p>
                     <p className="font-display text-[clamp(2rem,4.8vw,4.5rem)] leading-[1.08] text-white">
                         <span className="block overflow-hidden pb-1">
                             <motion.span style={{ y: line1 }} className="block">Care for the garden you have.</motion.span>
@@ -247,22 +262,26 @@ export default function Hero() {
                         </span>
                     </p>
 
-                    <motion.div style={{ opacity: cardsOpacity, y: cardsY }} className="mt-6 grid max-w-3xl gap-3 sm:grid-cols-2">
+                    <motion.p style={{ opacity: cardsOpacity, y: cardsY }} className="mt-3 max-w-xl text-sm text-white/85 sm:text-lg">
+                        {site.tagline}
+                    </motion.p>
+
+                    <motion.div style={{ opacity: cardsOpacity, y: cardsY }} className="mt-5 grid max-w-3xl grid-cols-2 gap-2 sm:mt-6 sm:gap-3">
                         <a href="#plans" className={`${card} border border-white/25 bg-white/10 text-white backdrop-blur-md hover:bg-white/20`}>
                             <span>
-                                <span className="block font-display text-xl">Regular garden care</span>
-                                <span className="text-sm text-white/70">1 or 2 visits a week</span>
+                                <span className="block whitespace-nowrap text-xs font-semibold sm:whitespace-normal sm:font-display sm:text-xl sm:font-normal">Regular garden care</span>
+                                <span className="hidden text-sm text-white/70 sm:inline">1 or 2 visits a week</span>
                             </span>
-                            <Icon name="arrow" className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
+                            <Icon name="arrow" className="hidden h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1 sm:block" />
                         </a>
 
-                        <button type="button" onClick={goToForm} className={`${card} bg-genda text-left text-mitti hover:brightness-105`}>
+                        <Link href="/#landscaping" className={`${card} bg-genda text-left text-mitti hover:brightness-105`}>
                             <span>
-                                <span className="block font-display text-xl">Build a new garden</span>
-                                <span className="text-sm text-mitti/70">Free site visit and fixed quote</span>
+                                <span className="block whitespace-nowrap text-xs font-semibold sm:whitespace-normal sm:font-display sm:text-xl sm:font-normal">Build a new garden</span>
+                                <span className="hidden text-sm text-mitti/70 sm:inline">Free site visit and fixed quote</span>
                             </span>
-
-                        </button>
+                            <Icon name="arrow" className="hidden h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1 sm:block" />
+                        </Link>
                     </motion.div>
                 </motion.div>
             </div>

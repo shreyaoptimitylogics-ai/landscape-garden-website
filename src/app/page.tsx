@@ -5,6 +5,7 @@ import Projects from "@/components/sections/Projects";
 import HowItWorks from "@/components/sections/HowItWorks";
 import Reviews from "@/components/sections/Reviews";
 import ServiceAreas from "@/components/sections/ServiceAreas";
+import QuoteForm from "@/components/sections/QuoteForm";
 
 export default function Home() {
     return (
@@ -15,6 +16,7 @@ export default function Home() {
             <Projects />
             <HowItWorks />
             <Reviews />
+            <QuoteForm />
             <ServiceAreas />
         </main>
     );

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import Icon from "@/components/sections/Icon";
 import { site } from "@/data/site";
+import { useLenis } from "lenis/react";
 
 const links = [
     { href: "/#care", label: "Services" },
@@ -18,6 +19,22 @@ const links = [
 export default function Header() {
     const [open, setOpen] = useState(false);
     const pathname = usePathname();
+
+    const lenis = useLenis();
+
+    const goToQuote = (e: React.MouseEvent<HTMLAnchorElement>) => {
+        e.preventDefault();
+        setOpen(false);
+
+        if (pathname === "/") {
+            lenis?.scrollTo("#quote", {
+                offset: -80,
+                duration: 1.2,
+            });
+        } else {
+            window.location.href = "/#quote";
+        }
+    };
     const tel = `tel:${site.phone.replace(/[^\d+]/g, "")}`;
 
     // logo: goes to home, or scrolls to the top if already there
@@ -41,8 +58,9 @@ export default function Header() {
                 </nav>
 
                 <div className="hidden shrink-0 items-center gap-2 whitespace-nowrap lg:flex">
-                    <a href={tel} className="btn-ghost"><Icon name="phone" className="h-4 w-4" />Call</a>
-                    <Link href="/quote" className="btn-accent">Get a free quote</Link>
+                    <a href="/#quote" onClick={goToQuote} className="btn-accent">
+                        Get a free quote
+                    </a>
                 </div>
 
                 <button
@@ -71,8 +89,13 @@ export default function Header() {
                                 <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="py-3 text-lg text-neem">{l.label}</Link>
                             ))}
                             <div className="mt-3 grid gap-2 pb-2 min-[400px]:grid-cols-2 sm:flex">
-                                <a href={tel} onClick={() => setOpen(false)} className="btn-ghost justify-center"><Icon name="phone" className="h-4 w-4" />Call</a>
-                                <Link href="/quote" onClick={() => setOpen(false)} className="btn-accent justify-center">Get a free quote</Link>
+                                <a
+                                    href="/#quote"
+                                    onClick={goToQuote}
+                                    className="btn-accent justify-center"
+                                >
+                                    Get a free quote
+                                </a>
                             </div>
                         </div>
                     </motion.nav>
