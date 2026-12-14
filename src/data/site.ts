@@ -4,6 +4,7 @@ export const site = {
     phone: "+1 (512) 555-0143",
     whatsapp: "15125550143",
     email: "hello@haritgardens.in",
+    city: "Austin, TX",
 
 };
 
