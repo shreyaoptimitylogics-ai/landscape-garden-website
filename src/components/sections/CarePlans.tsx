@@ -107,7 +107,11 @@ export default function CarePlans() {
         };
         const onHash = () => window.location.hash === "#landscaping" && show();
         const onClick = (e: MouseEvent) => {
-            if ((e.target as Element).closest?.('a[href$="#landscaping"]')) show();
+            const link = (e.target as Element).closest?.("a");
+            const href = link?.getAttribute("href") ?? "";
+            if (href.endsWith("#landscaping")) show();
+            // the "Plans" link always shows the care plans
+            if (href.endsWith("#plans")) setTab("care");
         };
         onHash();
         window.addEventListener("hashchange", onHash);

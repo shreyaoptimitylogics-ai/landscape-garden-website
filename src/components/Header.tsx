@@ -22,18 +22,23 @@ export default function Header() {
 
     const lenis = useLenis();
 
-    const goToQuote = (e: React.MouseEvent<HTMLAnchorElement>) => {
-        e.preventDefault();
+    // scrolls to a home page section through Lenis
+    const goTo = (href: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
         setOpen(false);
+        const id = href.split("#")[1];
+        if (!id) return; // normal page link, such as /contact
+        e.preventDefault();
 
-        if (pathname === "/") {
-            lenis?.scrollTo("#quote", {
-                offset: -80,
-                duration: 1.2,
-            });
-        } else {
-            window.location.href = "/#quote";
+        const target = pathname === "/" ? document.getElementById(id) : null;
+        if (!target) {
+            window.location.assign(href);
+            return;
         }
+        // small wait so the mobile menu can start closing
+        window.setTimeout(() => {
+            if (lenis) lenis.scrollTo(target, { offset: -64, duration: 1.2 });
+            else target.scrollIntoView({ behavior: "smooth" });
+        }, 50);
     };
     const tel = `tel:${site.phone.replace(/[^\d+]/g, "")}`;
 
@@ -53,12 +58,12 @@ export default function Header() {
 
                 <nav className="hidden items-center gap-5 whitespace-nowrap text-sm lg:flex xl:gap-7">
                     {links.map((l) => (
-                        <Link key={l.href} href={l.href} className="text-mitti/80 transition-colors hover:text-neem">{l.label}</Link>
+                        <Link key={l.href} href={l.href} onClick={goTo(l.href)} className="text-mitti/80 transition-colors hover:text-neem">{l.label}</Link>
                     ))}
                 </nav>
 
                 <div className="hidden shrink-0 items-center gap-2 whitespace-nowrap lg:flex">
-                    <a href="/#quote" onClick={goToQuote} className="btn-accent">
+                    <a href="/#quote" onClick={goTo("/#quote")} className="btn-accent">
                         Get a free quote
                     </a>
                 </div>
@@ -86,12 +91,12 @@ export default function Header() {
                         {/* chhoti height wali screen par menu scroll hota hai */}
                         <div className="container-x flex max-h-[calc(100svh-4rem)] flex-col overflow-y-auto py-3">
                             {links.map((l) => (
-                                <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="py-3 text-lg text-neem">{l.label}</Link>
+                                <Link key={l.href} href={l.href} onClick={goTo(l.href)} className="py-3 text-lg text-neem">{l.label}</Link>
                             ))}
                             <div className="mt-3 grid gap-2 pb-2 min-[400px]:grid-cols-2 sm:flex">
                                 <a
                                     href="/#quote"
-                                    onClick={goToQuote}
+                                    onClick={goTo("/#quote")}
                                     className="btn-accent justify-center"
                                 >
                                     Get a free quote
