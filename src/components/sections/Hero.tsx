@@ -12,7 +12,7 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 const LEAF = "M12 2C19 7 20 15 12 22C4 15 5 7 12 2Z";
 
-// [left %, size px, duration s, delay s]
+// [left, size px, duration s, delay s]
 const leaves = [
     [6, 18, 13, 0], [15, 14, 16, 3], [22, 12, 17, 4], [30, 20, 14, 1],
     [41, 15, 15, 8], [50, 13, 18, 5], [58, 11, 19, 2], [65, 17, 14, 7],

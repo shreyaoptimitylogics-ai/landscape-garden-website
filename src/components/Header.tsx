@@ -9,10 +9,12 @@ import { site } from "@/data/site";
 import { useLenis } from "lenis/react";
 
 const links = [
+    { href: "/#about", label: "About" },
     { href: "/#care", label: "Services" },
     { href: "/#plans", label: "Plans" },
     { href: "/#projects", label: "Projects" },
     { href: "/#process", label: "How it works" },
+    { href: "/#faq", label: "FAQ" },
     { href: "/contact", label: "Contact" },
 ];
 
@@ -56,7 +58,7 @@ export default function Header() {
                     <span className="truncate">{site.name}</span>
                 </Link>
 
-                <nav className="hidden items-center gap-5 whitespace-nowrap text-sm lg:flex xl:gap-7">
+                <nav className="hidden items-center gap-3 whitespace-nowrap text-sm lg:flex xl:gap-7">
                     {links.map((l) => (
                         <Link key={l.href} href={l.href} onClick={goTo(l.href)} className="text-mitti/80 transition-colors hover:text-neem">{l.label}</Link>
                     ))}

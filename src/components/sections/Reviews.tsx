@@ -48,11 +48,11 @@ function Handwritten({ text, delay = 0 }: { text: string; delay?: number }) {
 
     return (
         <span ref={ref}>
-            <span className="sr-only">{full}</span>
-            <span aria-hidden>
+            {/* text DOM me sirf ek baar hai: likha hua hissa + abhi na likha hua (chhupa hua) hissa */}
+            <span>
                 {full.slice(0, count)}
                 {writing && (
-                    <span className="relative inline-block w-0 align-baseline">
+                    <span aria-hidden="true" className="relative inline-block w-0 align-baseline">
                         <svg viewBox="0 0 24 24" className="absolute bottom-0 left-0 h-6 w-6 max-w-none origin-bottom-left animate-pulse sm:h-9 sm:w-9">
                             <path fill="#5C8A3A" d="M6 18C5 9 11 3 22 2c0 11-6 17-16 16Z" />
                             <path fill="none" stroke="#1F3D2B" strokeWidth="1.4" strokeLinecap="round" d="M1 23 17 7" />

@@ -251,6 +251,7 @@ export default function TwoPaths() {
             <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                     key={tab}
+                    role="tabpanel"
                     initial={{ opacity: 0, y: 24 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -16 }}

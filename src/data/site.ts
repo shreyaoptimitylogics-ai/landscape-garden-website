@@ -3,9 +3,8 @@ export const site = {
     tagline: "Weekly garden care, and new gardens designed and built from scratch.",
     phone: "+1 (512) 555-0143",
     whatsapp: "15125550143",
-    email: "hello@haritgardens.in",
+    email: "hello@haritgardens.com",
     city: "Austin, TX",
-
 };
 
 export const images = {
@@ -24,11 +23,11 @@ export const carePlans = [
     },
     {
         id: "standard", name: "Standard", visits: "2 visits a week", price: "$220–340/month", popular: true,
-        includes: ["Everything in Basic", "Monthly fertiliser", "Hedge and shrub trimming", "Pest treatment when needed"],
+        includes: ["Everything in Basic", "Monthly fertilizer", "Hedge and shrub trimming", "Pest treatment when needed"],
     },
     {
         id: "custom", name: "Custom", visits: "Visits set around your needs", price: "Priced after a site visit",
-        includes: ["Society and office gardens", "Large lawns and farmhouses", "Visits at times that suit you"],
+        includes: ["HOA and office gardens", "Large lawns and ranch properties", "Visits at times that suit you"],
     },
 ];
 
@@ -49,7 +48,6 @@ export const projects = [
 ];
 
 // Sample reviews for the demo. Replace with real customer reviews before going live.
-// Sample reviews for the demo. Replace with real customer reviews before going live.
 export const reviews = [
     { name: "Emily R.", type: "Garden care", text: "They turn up on time every week and never rush the job. Our lawn has never looked this neat, and the photos after each visit are a nice touch.", image: "/images/Emily.webp", alt: "Portrait of Emily R." },
     { name: "Michael T.", type: "Landscaping", text: "They turned our empty courtyard into a seating area in three weeks. The design was explained clearly, and the team left the place spotless.", image: "/images/Michael.webp", alt: "Portrait of Michael T." },
@@ -60,3 +58,29 @@ export const reviews = [
 ];
 
 export const areas = ["Hyde Park", "Zilker", "Tarrytown", "Mueller"];
+
+export const about = {
+    label: "About us",
+    title: "Gardens cared for, week after week",
+    text: [
+        `${site.name} looks after home gardens in ${site.city}, and designs and builds new ones from scratch.`,
+        "We start by seeing your space, agree on what it needs, and then do the work on days that are fixed with you.",
+    ],
+    detailTall: "/images/about.png",
+    detailTallAlt: "Gardener planting native plants in an Austin backyard",
+    points: [
+        "Same days every week",
+        "Photos on WhatsApp after every visit",
+        "Free site visit and fixed quote",
+        "Change or cancel your plan any time",
+    ],
+};
+
+export const faqs = [
+    { q: "How often do you visit?", a: "Once or twice a week, depending on your plan. Custom plans are set around your needs." },
+    { q: "What does garden care cost?", a: `${carePlans[0].name} is ${carePlans[0].price} and ${carePlans[1].name} is ${carePlans[1].price}. Custom plans are priced after a site visit.` },
+    { q: "Can I change or cancel my plan?", a: "Yes, you can change or cancel your plan any time." },
+    { q: "How long does a new garden take?", a: "Usually 2 to 6 weeks, from planning to handover." },
+    { q: "How will I know the work is done?", a: "We send you photos on WhatsApp after every visit." },
+    { q: "Which areas do you cover?", a: `We cover ${areas.join(", ")} in ${site.city}. If your area is not listed, ask us on WhatsApp.` },
+];
